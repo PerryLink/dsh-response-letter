@@ -11,7 +11,7 @@
 
 *解析审稿意见（Reviewer/Referee/审稿人 标题行，编号模式或段落模式），按回复编号检查逐条回复信（缺失、过短、多余、重复），并导出带覆盖表的 Markdown 回复信。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
