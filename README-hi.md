@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: Reviewer 1 और Reviewer 2 के चार कमेंट्स की तीन नंबर वाली रिस्पॉन्स के साथ जाँच — #1 answered, #3 empty (छह अक्षर), #4 missing — दाईं ओर कवरेज गिनती और REP एविडेंस रिकॉर्ड के साथ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: Reviewer 1 और Reviewer 2 के चार कमेंट्स की तीन नंबर वाली रिस्पॉन्स के साथ जाँच — #1 answered, #3 empty (छह अक्षर), #4 missing — दाईं ओर कवरेज गिनती और REP एविडेंस रिकॉर्ड के साथ">
 </picture>
 
 # dsh-response-letter
@@ -27,8 +27,8 @@
 - **`letter_export`** — Markdown टेबल (#, रिव्यूअर, कमेंट, रिस्पॉन्स), जिसमें बिना जवाब वाले पॉइंट बोल्ड होते हैं, और कवरेज टेबल भी। डिलीवरेबल Markdown है; कुछ भी ई-मेल या अपलोड नहीं होता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter संरचना: रिव्यूअर कमेंट्स ग्लोबल नंबर 1..N वाले कमेंट्स में बदलते हैं, पॉइंट-बाय-पॉइंट लेटर रिस्पॉन्स नंबर से मिलाया जाता है (छूटा, 20 अक्षरों से छोटा, अतिरिक्त, डुप्लिकेट), और नतीजा कवरेज गिनती प्लस Markdown लेटर है; आरेख के लेबल असली टूल, मार्कर और फ़ील्ड नाम हैं, इसलिए पाँचों भाषाएँ एक ही चित्र इस्तेमाल करती हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter संरचना: रिव्यूअर कमेंट्स ग्लोबल नंबर 1..N वाले कमेंट्स में बदलते हैं, पॉइंट-बाय-पॉइंट लेटर रिस्पॉन्स नंबर से मिलाया जाता है (छूटा, 20 अक्षरों से छोटा, अतिरिक्त, डुप्लिकेट), और नतीजा कवरेज गिनती प्लस Markdown लेटर है; आरेख के लेबल असली टूल, मार्कर और फ़ील्ड नाम हैं, इसलिए पाँचों भाषाएँ एक ही चित्र इस्तेमाल करती हैं">
 </picture>
 
 *संरचना: पार्स → जाँच → एक्सपोर्ट; `coverage` और `findings[]` जाँच के दो आउटपुट हैं, और `letter_export` सिर्फ़ Markdown बनाता है। आरेख के अंदर के लेबल असली टूल, मार्कर और फ़ील्ड नाम हैं, इसलिए वही चित्र पाँचों भाषाओं के काम आता है।*
@@ -96,7 +96,7 @@ dsh --profile <name> --dump-config | grep dsh-response-letter
 
 ## मूल्यांकन
 
-![dsh-response-letter मूल्यांकन: इस checkout की असली टेस्ट सूट — 4 फ़ाइलों में 22 टेस्ट पास, जो पार्सिंग, कवरेज, रनटाइम, टूल्स और प्लगइन/पैकेज कॉन्ट्रैक्ट को कवर करते हैं](docs/assets/dsh-response-letter-demo.gif)
+![dsh-response-letter मूल्यांकन: इस checkout की असली टेस्ट सूट — 4 फ़ाइलों में 22 टेस्ट पास, जो पार्सिंग, कवरेज, रनटाइम, टूल्स और प्लगइन/पैकेज कॉन्ट्रैक्ट को कवर करते हैं](https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-demo.gif)
 
 *एनिमेटेड: असली `pnpm exec vitest run --reporter=verbose` आउटपुट और पैकेज गेट (2026-11-21 को दोबारा चलाया गया; आज सूट में 22 टेस्ट हैं)। पार्सिंग और कवरेज स्पष्ट fixtures पर जाँचे जाते हैं; इसमें कुछ भी नेटवर्क को नहीं छूता।*
 

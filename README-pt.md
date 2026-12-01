@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-hero-en-dark.webp">
-  <img src="docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: uma revisão de quatro comentários de Reviewer 1 e Reviewer 2 conferida contra três respostas numeradas — #1 answered, #3 empty com seis caracteres e #4 missing — com as contagens de cobertura e o registro de evidência REP à direita">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: uma revisão de quatro comentários de Reviewer 1 e Reviewer 2 conferida contra três respostas numeradas — #1 answered, #3 empty com seis caracteres e #4 missing — com as contagens de cobertura e o registro de evidência REP à direita">
 </picture>
 
 # dsh-response-letter
@@ -27,8 +27,8 @@
 - **`letter_export`** — uma tabela Markdown (#, revisor, comentário, resposta) com os pontos sem resposta em negrito, mais a tabela de cobertura. O entregável é Markdown; nada é enviado por e-mail ou carregado.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter estrutura: os comentários do revisor viram comentários numerados globalmente 1..N, a carta ponto a ponto é relacionada por número de resposta (faltante, menos de 20 caracteres, extra, duplicado) e o resultado é uma contagem de cobertura mais uma carta Markdown; os rótulos do diagrama são os nomes reais de ferramentas, marcadores e campos, então os cinco idiomas usam a mesma imagem">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter estrutura: os comentários do revisor viram comentários numerados globalmente 1..N, a carta ponto a ponto é relacionada por número de resposta (faltante, menos de 20 caracteres, extra, duplicado) e o resultado é uma contagem de cobertura mais uma carta Markdown; os rótulos do diagrama são os nomes reais de ferramentas, marcadores e campos, então os cinco idiomas usam a mesma imagem">
 </picture>
 
 *Estrutura: analisar → verificar → exportar; `coverage` e `findings[]` são as duas saídas da verificação, e `letter_export` gera apenas Markdown. Os rótulos dentro do diagrama são os nomes reais de ferramentas, marcadores e campos, então a mesma imagem serve aos cinco idiomas.*
@@ -96,7 +96,7 @@ dsh --profile <name> --dump-config | grep dsh-response-letter
 
 ## Avaliação
 
-![dsh-response-letter avaliação: a suíte de testes real deste checkout — 22 testes em 4 arquivos passam em análise, cobertura, runtime, ferramentas e contrato do plugin/pacote](docs/assets/dsh-response-letter-demo.gif)
+![dsh-response-letter avaliação: a suíte de testes real deste checkout — 22 testes em 4 arquivos passam em análise, cobertura, runtime, ferramentas e contrato do plugin/pacote](https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-demo.gif)
 
 *Animado: a saída real de `pnpm exec vitest run --reporter=verbose` e o portão do pacote (reexecutado em 2026-11-21; hoje a suíte tem 22 testes). A análise e a cobertura são verificadas com fixtures explícitos; nada disso toca a rede.*
 

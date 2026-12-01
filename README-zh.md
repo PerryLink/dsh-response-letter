@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-response-letter-hero-zh-light.webp" width="100%" alt="dsh-response-letter 配图：一份来自 Reviewer 1 / Reviewer 2 的 4 条意见的审稿，对照 3 条带编号回复逐条核对——#1 answered、#3 仅 6 个字符记 empty、#4 missing；右侧是覆盖计数与 REP 证据记录">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-zh-light.webp" width="100%" alt="dsh-response-letter 配图：一份来自 Reviewer 1 / Reviewer 2 的 4 条意见的审稿，对照 3 条带编号回复逐条核对——#1 answered、#3 仅 6 个字符记 empty、#4 missing；右侧是覆盖计数与 REP 证据记录">
 </picture>
 
 # dsh-response-letter
@@ -27,8 +27,8 @@
 - **`letter_export`** — 输出一张 Markdown 表格（#、审稿人、意见、回复），未回答的条目加粗，并附覆盖表。Markdown 就是交付物；不发送邮件，也不上传任何内容。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-response-letter-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter 结构图：审稿意见被解析为全局编号 1..N 的意见，逐条回复信按回复编号匹配（缺失、短于 20 个字符、多余、重复），输出覆盖计数与 Markdown 回复信；图内是真实的工具名、标记与输出字段名，五语共用同一张图">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter 结构图：审稿意见被解析为全局编号 1..N 的意见，逐条回复信按回复编号匹配（缺失、短于 20 个字符、多余、重复），输出覆盖计数与 Markdown 回复信；图内是真实的工具名、标记与输出字段名，五语共用同一张图">
 </picture>
 
 *结构：解析 → 核对 → 导出；`coverage` 与 `findings[]` 是两项检查输出，`letter_export` 只产出 Markdown。图内只有工具名、标记与字段名，五语共用同一张结构图。*
@@ -96,7 +96,7 @@ dsh --profile <name> --dump-config | grep dsh-response-letter
 
 ## 评测
 
-![dsh-response-letter 评测：本 checkout 里真实跑通的测试套件 —— 4 个文件 22 条测试全过，覆盖解析、覆盖检查、运行时、工具与插件/包契约](docs/assets/dsh-response-letter-demo.gif)
+![dsh-response-letter 评测：本 checkout 里真实跑通的测试套件 —— 4 个文件 22 条测试全过，覆盖解析、覆盖检查、运行时、工具与插件/包契约](https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-demo.gif)
 
 *动图是真实的 `pnpm exec vitest run --reporter=verbose` 输出与包门禁（2026-11-21 复跑；当前套件共 22 条测试）。解析与覆盖都用显式 fixture 验证，全程不联网。*
 
