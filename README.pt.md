@@ -67,7 +67,7 @@ Os comentários são numerados 1..N na ordem do documento e entre todos os revis
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-alpha.1`** (verificado em 2026-12-12); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), somente ESM |
 | Pares | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
 | Dependências de execução | **zero** |
