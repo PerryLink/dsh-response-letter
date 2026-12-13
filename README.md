@@ -7,7 +7,7 @@
 
 # dsh-response-letter
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **Every reviewer comment answered — and provably so, by number.**
 
@@ -99,6 +99,8 @@ dsh --profile <name> --dump-config | grep dsh-response-letter
 ## Evaluation
 
 ![dsh-response-letter evaluation: the real test suite in this checkout — 22 tests in 4 files pass across parsing, coverage, runtime, tools and the plugin/package contract](https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm exec vitest run --reporter=verbose` output and the package gate (re-run 2026-11-21; the suite has 22 tests today). Parsing and coverage are checked against explicit fixtures; nothing here touches the network.*
 
