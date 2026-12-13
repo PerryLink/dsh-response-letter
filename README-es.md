@@ -6,6 +6,8 @@
 
 # dsh-response-letter
 
+Versión actual `0.1.11`.
+
 **Cada comentario del revisor, respondido — y demostrable por número.**
 
 *Analiza los comentarios del revisor (encabezados Reviewer/Referee/审稿人, modo numerado o por párrafos), comprueba la carta punto por punto por número de respuesta (faltantes, demasiado cortas, sobrantes, duplicadas) y exporta una carta Markdown con tabla de cobertura.*
