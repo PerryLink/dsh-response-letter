@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: a review of four comments from Reviewer 1 and Reviewer 2 checked against three numbered responses — #1 answered, #3 empty at six characters, #4 missing — with the coverage counts and the REP evidence record on the right">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-tool-card-2026-12-13.png" width="100%" alt="dsh-response-letter real tool-result card: the letter_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>letter_check</code> tool result — the input is the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` and the output is the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-response-letter
 
-当前版本 `0.1.9`。
+当前版本 `0.1.11`。
 
 **Every reviewer comment answered — and provably so, by number.**
 
@@ -34,6 +33,8 @@
 </picture>
 
 *Structure: parse → check → export; `coverage` and `findings[]` are the two check outputs, and `letter_export` renders Markdown only. The token labels inside the diagram are the real tool, marker and field names, so the same picture serves all five languages.*
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-response-letter-tool-card-2026-12-13.png`: `letter_check` was run for real on the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` (locally executing `tool.execute()` + `tool.output.render()`; inputs and provider answers come from the repo's test fixtures or bundled resources, and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ## What it does not do
 

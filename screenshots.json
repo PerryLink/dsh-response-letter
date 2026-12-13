@@ -1,0 +1,55 @@
+[
+  {
+    "path": "docs/assets/dsh-response-letter-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "dsh-response-letter generated hero banner (English, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-response-letter-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "dsh-response-letter generated hero banner (Chinese, light)",
+    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-response-letter-demo.gif",
+    "kind": "demo",
+    "alt": "Animated dsh-response-letter terminal session",
+    "caption": "Illustrative mockup: generated demo frames retained for external links.",
+    "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-response-letter-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-response-letter real tool-result card: the letter_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table)",
+    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>letter_check</code> tool result — the input is the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` and the output is the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T14:23:47.681Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-z/toolview-response-letter-20261213/session.v4.jsonl",
+    "session_id": "toolview-response-letter-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-z/scripts/capture-real.mjs <token-url-file> toolview-response-letter-20261213 letter_check docs/assets/dsh-response-letter-tool-card-2026-12-13.png capture-facts.json",
+    "input_construction": "Tool inputs are the repo's inline test fixtures from test/runtime-tools.spec.ts (the REVIEW / LETTER constants): letter_parse parses the review text, letter_check consumes the real parsed comments plus the response-letter text, and letter_export consumes the real parsed responses. No network. The outputs are the tools' real render() text.",
+    "selectors": {
+      "tool_card": "[data-tool=\"letter_check\"]",
+      "card_state_ok": "[data-tool=\"letter_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity]",
+      "expand_card": "[data-tool=\"letter_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (letter_parse -> letter_check -> letter_export); the capture targets the single [data-tool=\"letter_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"letter_check\" and the real parsed input (\"reviewer\": \"Reviewer 1\", comment text \"The sample size is not justified.\")",
+      "output section is the tool's real render() text: \"letter_check: 2/2 answered (100%); missing 0, too short 0, extra 0\"",
+      "the same fixture session carries the real letter_parse output (\"letter_parse: 2 comment(s) from Reviewer 1 (mode numbered)\") and the letter_export Markdown letter",
+      "input construction recorded: the review/letter text are the repo's inline test fixtures; no network",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "1e4bc7a36d1a8bebd0a777a59081323c78d28f492652182128e0e0847b717062",
+    "image_bytes": 119609
+  }
+]

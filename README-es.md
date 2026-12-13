@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: una revisión de cuatro comentarios de Reviewer 1 y Reviewer 2 contrastada con tres respuestas numeradas — #1 answered, #3 empty con seis caracteres y #4 missing — con los recuentos de cobertura y el registro de evidencia REP a la derecha">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-response-letter: la llamada letter_check expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el comprobación de cobertura (letter_check: 2/2 respondidas = 100%, missing 0, too short 0, extra 0; el letter_parse del mismo turno analiza 2 comentarios numerados del Reviewer 1 y letter_export genera la carta Markdown punto por punto con tabla de cobertura)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>letter_check</code> — la entrada es los fixtures en línea de revisión/respuesta de `test/runtime-tools.spec.ts` del repositorio y la salida es comprobación de cobertura (letter_check: 2/2 respondidas = 100%, missing 0, too short 0, extra 0; el letter_parse del mismo turno analiza 2 comentarios numerados del Reviewer 1 y letter_export genera la carta Markdown punto por punto con tabla de cobertura). La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-response-letter
 
@@ -32,6 +31,8 @@
 </picture>
 
 *Estructura: analizar → comprobar → exportar; `coverage` y `findings[]` son las dos salidas de la comprobación, y `letter_export` solo genera Markdown. Las etiquetas dentro del diagrama son los nombres reales de herramientas, marcadores y campos, así que la misma imagen sirve para los cinco idiomas.*
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-response-letter-tool-card-2026-12-13.png`: `letter_check` se ejecutó de verdad sobre los fixtures en línea de revisión/respuesta de `test/runtime-tools.spec.ts` del repositorio (ejecución local de `tool.execute()` + `tool.output.render()`; las entradas y respuestas de los proveedores vienen de fixtures del repositorio o recursos incluidos, y la construcción de la entrada está registrada en el `capture.json` contiguo); su salida se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 ## Qué no hace
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-zh-light.webp" width="100%" alt="dsh-response-letter 配图：一份来自 Reviewer 1 / Reviewer 2 的 4 条意见的审稿，对照 3 条带编号回复逐条核对——#1 answered、#3 仅 6 个字符记 empty、#4 missing；右侧是覆盖计数与 REP 证据记录">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-tool-card-2026-12-13.png" width="100%" alt="dsh-response-letter 真实工具结果卡片：DeepSeek Harness Web UI 中 letter_check 工具调用展开后的输入参数与工具真实返回的回复覆盖率核对结果（2/2 已回答 = 100%，missing 0、too short 0、extra 0；同一轮 letter_parse 解析出 Reviewer 1 的 2 条编号意见，letter_export 导出带覆盖表的逐条 Markdown 回复信）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>letter_check</code> 工具结果的真实渲染——输入为仓内 `test/runtime-tools.spec.ts` 的内联审稿意见/回复信夹具，输出是工具真实返回的回复覆盖率核对结果（2/2 已回答 = 100%，missing 0、too short 0、extra 0；同一轮 letter_parse 解析出 Reviewer 1 的 2 条编号意见，letter_export 导出带覆盖表的逐条 Markdown 回复信）。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-response-letter
 
@@ -32,6 +31,8 @@
 </picture>
 
 *结构：解析 → 核对 → 导出；`coverage` 与 `findings[]` 是两项检查输出，`letter_export` 只产出 Markdown。图内只有工具名、标记与字段名，五语共用同一张结构图。*
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-response-letter-tool-card-2026-12-13.png`：`letter_check` 在仓内 `test/runtime-tools.spec.ts` 的内联审稿意见/回复信夹具上真实运行（本地执行 `tool.execute()` + `tool.output.render()`；输入与 provider 回答取自仓内测试夹具或内置资源，构造说明记在同目录 `capture.json`），其输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ## 它不做什么
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-hero-en-light.webp" width="100%" alt="dsh-response-letter: Reviewer 1 और Reviewer 2 के चार कमेंट्स की तीन नंबर वाली रिस्पॉन्स के साथ जाँच — #1 answered, #3 empty (छह अक्षर), #4 missing — दाईं ओर कवरेज गिनती और REP एविडेंस रिकॉर्ड के साथ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-tool-card-2026-12-13.png" width="100%" alt="dsh-response-letter का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में letter_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और उत्तर-कवरेज जाँच (letter_check: 2/2 उत्तरित = 100%, missing 0, too short 0, extra 0; उसी टर्न का letter_parse Reviewer 1 के 2 क्रमांकित कमेंट पढ़ता है और letter_export कवरेज टेबल के साथ बिंदु-वार Markdown पत्र बनाता है)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>letter_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/runtime-tools.spec.ts` के इनलाइन समीक्षा/उत्तर fixtures है और आउटपुट उत्तर-कवरेज जाँच (letter_check: 2/2 उत्तरित = 100%, missing 0, too short 0, extra 0; उसी टर्न का letter_parse Reviewer 1 के 2 क्रमांकित कमेंट पढ़ता है और letter_export कवरेज टेबल के साथ बिंदु-वार Markdown पत्र बनाता है)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-response-letter
 
@@ -32,6 +31,8 @@
 </picture>
 
 *संरचना: पार्स → जाँच → एक्सपोर्ट; `coverage` और `findings[]` जाँच के दो आउटपुट हैं, और `letter_export` सिर्फ़ Markdown बनाता है। आरेख के अंदर के लेबल असली टूल, मार्कर और फ़ील्ड नाम हैं, इसलिए वही चित्र पाँचों भाषाओं के काम आता है।*
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-response-letter-tool-card-2026-12-13.png`: `letter_check` रिपॉज़िटरी के `test/runtime-tools.spec.ts` के इनलाइन समीक्षा/उत्तर fixtures पर वास्तव में चलाया गया (स्थानीय रूप से `tool.execute()` + `tool.output.render()`; इनपुट और provider उत्तर रिपॉज़िटरी के टेस्ट fixtures या बंडल संसाधनों से हैं, और इनपुट निर्माण पास के `capture.json` में दर्ज है); इसका आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ## यह क्या नहीं करता
 
