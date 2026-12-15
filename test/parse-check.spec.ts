@@ -56,6 +56,15 @@ describe('parseComments', () => {
   it('rejects empty text', () => {
     expect(() => parseComments('  ')).toThrow(RangeError)
   })
+
+  it('keeps continuation lines and accepts full-width Chinese markers', () => {
+    const result = parseComments('Reviewer 1\n1．The methods are unclear.\n   Please describe the sampling frame.\n2）The statistics need work.\n')
+    expect(result.mode).toBe('numbered')
+    expect(result.comments).toHaveLength(2)
+    expect(result.comments[0]!.text).toContain('sampling frame')
+    expect(result.comments[1]!.text).toContain('statistics')
+    expect(result.comments.map(comment => comment.number)).toEqual([1, 2])
+  })
 })
 
 describe('extractResponses', () => {

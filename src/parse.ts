@@ -35,7 +35,7 @@ export interface ParseResult {
 const REVIEWER_HEADER = /^\s*(?:reviewer|referee|审稿人|专家|r)\s*#?\s*(\d+)\s*[:：.]?\s*$/i
 
 /** A numbered comment marker at the start of a line (tolerates a CRLF line ending). */
-const NUMBERED = /^\s*(?:comment|question|point|意见|问题)?\s*#?(\d{1,3})\s*[.):：、]\s+(.+?)\r?$/i
+const NUMBERED = /^\s*(?:comment|question|point|意见|问题)?\s*#?(\d{1,3})\s*(?:\.\s+|\)\s*|:\s+|[：、．）]\s*)(.+?)\r?$/i
 
 /** Extract reviewer sections with their start offsets. */
 function reviewerSections(text: string): Array<{ label: string; start: number; end: number }> {
@@ -72,20 +72,42 @@ export function parseComments(text: string): ParseResult {
   let number = 0
   const lines = text.split('\n')
   let offset = 0
+  let current: { number: number; reviewer: string; lines: string[]; charStart: number; charEnd: number } | undefined
+  const flush = (): void => {
+    if (current === undefined) return
+    numbered.push({
+      number: current.number,
+      reviewer: current.reviewer,
+      text: current.lines.join('\n').trim(),
+      charStart: current.charStart,
+      charEnd: current.charEnd,
+    })
+    current = undefined
+  }
   for (const line of lines) {
+    if (REVIEWER_HEADER.test(line)) {
+      flush()
+      offset += line.length + 1
+      continue
+    }
     const match = NUMBERED.exec(line)
     if (match !== null) {
+      flush()
       number += 1
-      numbered.push({
+      current = {
         number,
         reviewer: reviewerAt(sections, offset),
-        text: match[2]!.trim(),
+        lines: [match[2]!.trim()],
         charStart: offset,
         charEnd: offset + line.length,
-      })
+      }
+    } else if (current !== undefined && line.trim() !== '') {
+      current.lines.push(line.replace(/\r$/u, ''))
+      current.charEnd = offset + line.length
     }
     offset += line.length + 1
   }
+  flush()
   if (numbered.length > 0) {
     if (sections.length === 0) warnings.push('no reviewer headers were found; every comment is labelled with an empty reviewer')
     return { comments: numbered, reviewers: [...new Set(numbered.map(comment => comment.reviewer).filter(label => label !== ''))], mode: 'numbered', warnings }
