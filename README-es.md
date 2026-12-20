@@ -6,7 +6,7 @@
 
 # dsh-response-letter
 
-Versión actual `0.1.13`.
+Versión actual `0.1.14`.
 
 **Cada comentario del revisor, respondido — y demostrable por número.**
 
