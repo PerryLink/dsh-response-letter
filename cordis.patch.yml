@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Local text only; nothing is sent anywhere.
 - insert:
-    - id: dsh-response-letter
+    - id: perrylink-response-letter
       name: dsh-response-letter
       config:
         enabled: true
