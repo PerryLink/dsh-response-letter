@@ -1,6 +1,6 @@
 {
   "name": "dsh-response-letter",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "Reviewer-response workflow for DeepSeek Harness: parses reviewer comments with global numbering and locators, checks point-by-point response coverage (missing, short, extra, duplicates), stores REP evidence, and exports a Markdown response letter.",
   "author": "PerryLink contributors",
   "repository": {
