@@ -16,7 +16,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { checkCoverage, type CoverageResult } from './check.ts'
 import { extractResponses, parseComments, type ParsedResponse, type ParseResult, type ReviewComment } from './parse.ts'
