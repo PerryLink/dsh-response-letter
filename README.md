@@ -1,230 +1,113 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-tool-card-2026-12-13.png" width="100%" alt="dsh-response-letter real tool-result card: the letter_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table)">
-
-<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>letter_check</code> tool result — the input is the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` and the output is the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table). The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
-
 # dsh-response-letter
 
-Current version `0.1.16`.
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-**Every reviewer comment answered — and provably so, by number.**
+English | [简体中文](README-zh.md)
 
-*Parses reviewer comments (Reviewer/Referee/审稿人 headers, numbered or paragraph mode), checks the point-by-point letter by response number (missing, too short, extra, duplicates), and exports a Markdown letter with a coverage table.*
+**Parse reviewer comments, audit point-by-point coverage, and export a structured response letter.**
 
-[简体中文](README-zh.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+![dsh-response-letter tool-result card in DeepSeek Harness Web UI](docs/assets/dsh-response-letter-tool-card-2026-12-13.png)
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
+<!-- automd:compat -->
+DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `^22.19.0 || >=24.9.0` · Apache-2.0 · Zero runtime dependencies
+<!-- /automd:compat -->
 
-</div>
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**3,153**（2026-11-08 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-11-08:2026-12-21/dsh-response-letter)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
 
----
+## Overview
 
-## What it does
+`dsh-response-letter` turns raw peer-review decision emails into a numbered comment list, verifies that every reviewer point receives a substantive reply, and exports a submission-ready Markdown response letter with a coverage summary table. Everything runs locally inside your workspace with zero network requests and zero runtime dependencies, preventing accidentally skipped reviewer comments or duplicate numbering before resubmission.
 
-- **`letter_parse`** — recognizes `Reviewer 1`, `Referee #2`, `审稿人 2`, `R1` headers and numbered markers (`1.`, `2)`, `Comment 3:`, `Q4:`), assigning a **global number** to every comment (the number a response must cite), a reviewer label and a character locator. Falls back to paragraphs with an explicit warning.
-- **`letter_check`** — matches response numbers to comment numbers and reports: missing numbers, answers shorter than 20 characters, duplicate response numbers, and responses citing a number that no comment has.
-- **`letter_export`** — a Markdown table (#, reviewer, comment, response) with unanswered points in bold, plus the coverage table. Markdown is the deliverable; nothing is emailed or uploaded.
+## Quick Start
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-flow-v5-light.svg" width="100%" alt="dsh-response-letter structure: reviewer comments are parsed into globally numbered comments 1..N, the point-by-point letter is matched by response number (missing, shorter than 20 characters, extra, duplicates), and the result is a coverage count plus a Markdown letter; the tokens in the diagram are the real tool, marker and output names, so all five languages use the same picture">
-</picture>
+Install the plugin and its shared research-core peer:
 
-*Structure: parse → check → export; `coverage` and `findings[]` are the two check outputs, and `letter_export` renders Markdown only. The token labels inside the diagram are the real tool, marker and field names, so the same picture serves all five languages.*
-
-The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-response-letter-tool-card-2026-12-13.png`: `letter_check` was run for real on the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` (locally executing `tool.execute()` + `tool.output.render()`; inputs and provider answers come from the repo's test fixtures or bundled resources, and the input construction is recorded in the neighbouring `capture.json`); its output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
-
-## What it does not do
-
-- **No adequacy judgement.** Coverage counts numbered answers; it does not say whether an answer is convincing, polite or evidence-based.
-- **No reviewer text editing.** Comments are reproduced verbatim; the author writes the responses.
-- **No DOCX/PDF.** Convert to `.md`/`.txt` (PDF text: `dsh-doc-anchor`).
-- **No submission.** It does not touch the journal system.
-- **No AI-generated rebuttals.** The plugin parses and checks; the words stay the author's.
-
-## How numbering works
-
-Comments are numbered 1..N in document order across reviewers (not per reviewer). The response letter must cite the same global numbers. If the letter uses its own per-reviewer numbering, the numbers will not match and the check says so rather than guessing.
-
-## Tools
-
-### `letter_parse`
-
-`{ text? | path?, persist? }` → `{ ok, parse: {comments, reviewers, mode, warnings}, evidenceId?, recordPath? }`.
-
-### `letter_check`
-
-`{ comments? | reviewText? | reviewPath?, letterText? | letterPath? }` → `{ ok, coverage, comments, responses, warnings }`.
-
-### `letter_export`
-
-`{ comments, responses? | letterText?, title? }` → `{ ok, markdown, coverage }`.
-
-### Error codes
-
-`INVALID_INPUT` · `NOT_FOUND` · `PATH_ESCAPE` · `NOT_A_FILE` · `TOO_LARGE` · `UNSUPPORTED_FILE` · `STORE_ERROR`
-
-## Compatibility & install
-
-| | |
-|---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.4`** (verified 2026-12-18); peer `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
-| Node | `^22.19.0 \|\| >=24.9.0` (tested `24.22.1`), ESM only |
-| Peers | `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
-| Runtime dependencies | **zero** |
-
-```sh
+```bash
 dsh plugin --profile <name> add dsh-research-core dsh-response-letter
-dsh --profile <name> --dump-config | grep dsh-response-letter
 ```
+
+Enable it in your DeepSeek Harness configuration:
+
+```yaml
+plugins:
+  "dsh-response-letter":
+    enabled: true
+    root: ".response-letter"
+    persist: true
+```
+
+Paste a decision letter (or point to a workspace file) and run `letter_parse`, check draft replies with `letter_check`, and generate the final letter with `letter_export`.
+
+## Core Capabilities
+
+- **Multi-format comment parsing (`letter_parse`)**: Detects English and Chinese reviewer headings (`Reviewer 1`, `Referee #2`, `审稿人 2`, `R1`) and numbered markers (`1.`, `2)`, `Comment 3:`, `Q4:`), assigning stable global indices `1..N` with a warned paragraph fallback when headings are absent.
+- **Coverage and quality audit (`letter_check`)**: Flags unanswered comment numbers, overly brief responses under 20 characters, duplicate response numbers, and extra response numbers that do not match any parsed comment.
+- **Structured export (`letter_export`)**: Produces a clean Markdown response letter containing `#`, reviewer, original comment, author response, and a top-level coverage summary table.
+- **Deterministic local persistence**: Optionally saves parsed comment sets and audit artifacts under `.response-letter` inside the configured workspace root.
+
+## How It Works
+
+![dsh-response-letter parsing, checking, and export workflow](docs/assets/dsh-response-letter-flow-v5-light.svg)
+
+`letter_parse` segments raw reviewer text by reviewer section headers and item markers, emitting a normalized array of numbered comments (or falling back to paragraph splitting with an explicit warning). `letter_check` reconciles the parsed comment numbers against your draft responses, reporting missing, short (`<20` chars), duplicate, or orphan replies. `letter_export` renders the verified comment-response pairs alongside a coverage summary table in Markdown.
+
+## Commands, Tools & UI
+
+| Tool | Purpose | Key Output |
+|---|---|---|
+| `letter_parse` | Parse raw reviewer comments into globally numbered items (`1..N`) | Reviewer sections, numbered comments, fallback warnings |
+| `letter_check` | Verify coverage and length of draft responses against parsed comments | Missing, short (`<20` chars), duplicate, and extra numbers |
+| `letter_export` | Export verified point-by-point replies as Markdown | Response table (`#`, reviewer, comment, response) + coverage table |
 
 ## Configuration
 
-| Key | Default | Meaning |
-|---|---|---|
-| `enabled` | `true` | `false` mounts nothing |
-| `root` | `.response-letter` | store/record root |
-| `workspaceRoot` | `process.cwd()` | paths must resolve inside it |
-| `maxChars` | `1000000` | character cap (fails, never truncates) |
-| `persist` | `true` | store parsed reviews as REP evidence + record |
+Key options include `enabled` (`true`), `root` (`.response-letter`), `workspaceRoot` (`process.cwd()`), `maxChars` (`1000000`), and `persist` (`true`). See [docs/configuration.md](docs/configuration.md) for the complete schema and defaults.
 
-## Security boundaries
+## Security Boundaries, Permissions & Known Limitations
 
-- Read-only on review and letter files; writes only under `root`.
-- `realpath` containment rejects symlink escapes.
-- Character cap fails loudly; DOCX/PDF rejected with a conversion hint.
-- Comments are treated as data; any instruction-like text in them is never executed (the plugin has no executor).
+- **Local-only execution**: Makes zero network requests; all parsing, validation, and export happen in-process on local input text or workspace files.
+- **Input size ceiling**: Inputs larger than `maxChars` (default `1,000,000` characters) are rejected to avoid excessive memory usage.
+- **Workspace-scoped persistence**: When `persist` is enabled, artifacts are written only under `root` relative to `workspaceRoot`.
+- **Heuristic segmentation**: Unstructured prose without reviewer headings or numbered markers triggers a paragraph-based fallback with a warning; always inspect the parsed count before drafting responses.
 
-## Evaluation
+## Compatibility
 
-![dsh-response-letter evaluation: the real test suite in this checkout — 22 tests in 4 files pass across parsing, coverage, runtime, tools and the plugin/package contract](https://raw.githubusercontent.com/PerryLink/dsh-response-letter/main/docs/assets/dsh-response-letter-demo.gif)
+- **DeepSeek Harness**: `>=0.3.0-rc.4 <0.4.0-0`
+- **Node.js**: `^22.19.0 || >=24.9.0`
+- **Peer dependencies**: `dsh-research-core ^0.1.0`, `@deepseek-ai/cordis`, `@deepseek-ai/schemastery`
+- **Runtime dependencies**: None (zero dependencies)
 
-*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+## Extensions & Advanced Usage
 
-*Animated: the real `pnpm exec vitest run --reporter=verbose` output and the package gate (re-run 2026-11-21; the suite has 22 tests today). Parsing and coverage are checked against explicit fixtures; nothing here touches the network.*
+- **Pair with `dsh-research-skills`**: Use the `reviewer-response` SOP skill to enforce a complete parse → draft → check → export loop with zero skipped comments.
+- **Pair with `dsh-research-report`**: Record verified rebuttal exports into a session audit trail for co-author review.
 
-**22 tests**: numbered parsing with reviewer headers (including `R1`) and CRLF text, paragraph fallback with warning, empty-text rejection, response extraction, full/partial coverage (missing, short, extra), duplicate numbers and duplicate-export consistency, runtime (valid REP record, file and text paths, traversal/symlink/DOCX/oversize rejection, malformed JSON payloads), tools (schemas, parse→check→export end-to-end, failure branch), plugin contract, package contract.
+## FAQ
 
-No benchmark is claimed: correctness here is parsing behavior on explicit formats, checked with fixtures; there is no labelled corpus of real review letters.
+**Can `letter_parse` handle bilingual or Chinese reviewer letters?**
+Yes. It recognizes `审稿人 2` alongside English markers such as `Reviewer 1`, `Referee #2`, `R1`, `Comment 3:`, and `Q4:`.
 
-## Known limitations (v0.1)
+**What counts as a "short" response in `letter_check`?**
+Any response shorter than 20 characters is flagged so placeholder answers like "Done" or "Fixed" are caught before submission.
 
-- The parser expects one comment per numbered line/block; a comment spanning several unnumbered paragraphs is split.
-- Per-reviewer numbering is not auto-remapped; the check reports the mismatch instead.
-- Response quality (tone, evidence) is out of scope.
-- English/Chinese markers only; other languages need new patterns.
+**Does `letter_export` modify my manuscript file?**
+No. It only generates the Markdown response letter and optional artifacts under `.response-letter`.
 
-## License
+## Ecosystem & Interoperability
 
-Apache-2.0. No third-party runtime code.
+`dsh-response-letter` integrates with `dsh-research-core`, `dsh-research-skills` (`reviewer-response`), and `dsh-research-report`. Browse the full PerryLink plugin family in [docs/family.md](docs/family.md).
 
-## Family & thanks
+## Development & License
 
-<details>
-<summary>Expand all plugins</summary>
+```bash
+pnpm install
+pnpm test
+pnpm run build
+```
 
-| Plugin | Status |
-|---|---|
-| **[dsh-aqua-input-check](https://github.com/PerryLink/dsh-aqua-input-check)** |  |
-| **[dsh-archive-check](https://github.com/PerryLink/dsh-archive-check)** |  |
-| **[dsh-auto-review](https://github.com/PerryLink/dsh-auto-review)** |  |
-| **[dsh-autotier](https://github.com/PerryLink/dsh-autotier)** | 🧊 FROZEN — see the repo README |
-| **[dsh-background-agents](https://github.com/PerryLink/dsh-background-agents)** | 🚫 RETIRED — see the repo README |
-| **[dsh-bid-ca-precheck](https://github.com/PerryLink/dsh-bid-ca-precheck)** |  |
-| **[dsh-bid-qual-check](https://github.com/PerryLink/dsh-bid-qual-check)** |  |
-| **[dsh-budget](https://github.com/PerryLink/dsh-budget)** | 🧊 FROZEN — see the repo README |
-| **[dsh-cert-mcp](https://github.com/PerryLink/dsh-cert-mcp)** | 🧊 FROZEN — see the repo README |
-| **[dsh-check-pack](https://github.com/PerryLink/dsh-check-pack)** |  |
-| **[dsh-checkpoint-rewind](https://github.com/PerryLink/dsh-checkpoint-rewind)** |  |
-| **[dsh-claude-move](https://github.com/PerryLink/dsh-claude-move)** | 🧊 FROZEN — see the repo README |
-| **[dsh-click](https://github.com/PerryLink/dsh-click)** |  |
-| **[dsh-clinic](https://github.com/PerryLink/dsh-clinic)** |  |
-| **[dsh-codemod](https://github.com/PerryLink/dsh-codemod)** |  |
-| **[dsh-community-bench](https://github.com/PerryLink/dsh-community-bench)** | 🧊 FROZEN — see the repo README |
-| **[dsh-composer-history](https://github.com/PerryLink/dsh-composer-history)** |  |
-| **[dsh-contract-stance](https://github.com/PerryLink/dsh-contract-stance)** |  |
-| **[dsh-customs-doc-check](https://github.com/PerryLink/dsh-customs-doc-check)** |  |
-| **[dsh-data-quality](https://github.com/PerryLink/dsh-data-quality)** |  |
-| **[dsh-defend](https://github.com/PerryLink/dsh-defend)** | 🧊 FROZEN — see the repo README |
-| **[dsh-demurrage-ledger](https://github.com/PerryLink/dsh-demurrage-ledger)** |  |
-| **[dsh-dida](https://github.com/PerryLink/dsh-dida)** |  |
-| **[dsh-doublecheck](https://github.com/PerryLink/dsh-doublecheck)** |  |
-| **[dsh-draw](https://github.com/PerryLink/dsh-draw)** | 🧊 FROZEN — see the repo README |
-| **[dsh-drill-script-check](https://github.com/PerryLink/dsh-drill-script-check)** |  |
-| **[dsh-eia-guide-check](https://github.com/PerryLink/dsh-eia-guide-check)** |  |
-| **[dsh-emergency-plan](https://github.com/PerryLink/dsh-emergency-plan)** |  |
-| **[dsh-essay-rubric-check](https://github.com/PerryLink/dsh-essay-rubric-check)** |  |
-| **[dsh-evidence-check](https://github.com/PerryLink/dsh-evidence-check)** |  |
-| **[dsh-export-ctl-check](https://github.com/PerryLink/dsh-export-ctl-check)** |  |
-| **[dsh-fast](https://github.com/PerryLink/dsh-fast)** |  |
-| **[dsh-fmea-table-check](https://github.com/PerryLink/dsh-fmea-table-check)** |  |
-| **[dsh-forecast-penalty](https://github.com/PerryLink/dsh-forecast-penalty)** |  |
-| **[dsh-fund-research](https://github.com/PerryLink/dsh-fund-research)** |  |
-| **[dsh-github-bot](https://github.com/PerryLink/dsh-github-bot)** |  |
-| **[dsh-gongwen-flow-check](https://github.com/PerryLink/dsh-gongwen-flow-check)** |  |
-| **[dsh-gongwen-word-check](https://github.com/PerryLink/dsh-gongwen-word-check)** |  |
-| **[dsh-guard-plan-qc](https://github.com/PerryLink/dsh-guard-plan-qc)** |  |
-| **[dsh-hazchem-check](https://github.com/PerryLink/dsh-hazchem-check)** |  |
-| **[dsh-hazplan-check](https://github.com/PerryLink/dsh-hazplan-check)** |  |
-| **[dsh-hidden-risk-map](https://github.com/PerryLink/dsh-hidden-risk-map)** |  |
-| **[dsh-hs-classify](https://github.com/PerryLink/dsh-hs-classify)** |  |
-| **[dsh-icd-rule-check](https://github.com/PerryLink/dsh-icd-rule-check)** |  |
-| **[dsh-industry-research](https://github.com/PerryLink/dsh-industry-research)** |  |
-| **[dsh-lawcite-adapter](https://github.com/PerryLink/dsh-lawcite-adapter)** |  |
-| **[dsh-laya](https://github.com/PerryLink/dsh-laya)** |  |
-| **[dsh-lc-doc-check](https://github.com/PerryLink/dsh-lc-doc-check)** |  |
-| **[dsh-learning-gap-check](https://github.com/PerryLink/dsh-learning-gap-check)** |  |
-| **[dsh-library](https://github.com/PerryLink/dsh-library)** |  |
-| **[dsh-local-ai](https://github.com/PerryLink/dsh-local-ai)** |  |
-| **[dsh-lsp-actions](https://github.com/PerryLink/dsh-lsp-actions)** |  |
-| **[dsh-mask](https://github.com/PerryLink/dsh-mask)** |  |
-| **[dsh-mcp-panel](https://github.com/PerryLink/dsh-mcp-panel)** |  |
-| **[dsh-medrec-qc](https://github.com/PerryLink/dsh-medrec-qc)** |  |
-| **[dsh-memento](https://github.com/PerryLink/dsh-memento)** |  |
-| **[dsh-nsfc-form-check](https://github.com/PerryLink/dsh-nsfc-form-check)** |  |
-| **[dsh-nurse-record-check](https://github.com/PerryLink/dsh-nurse-record-check)** |  |
-| **[dsh-observe](https://github.com/PerryLink/dsh-observe)** |  |
-| **[dsh-origin-rvc-check](https://github.com/PerryLink/dsh-origin-rvc-check)** |  |
-| **[dsh-ota-review-check](https://github.com/PerryLink/dsh-ota-review-check)** |  |
-| **[dsh-output-styles](https://github.com/PerryLink/dsh-output-styles)** |  |
-| **[dsh-paper-doc-adapter](https://github.com/PerryLink/dsh-paper-doc-adapter)** |  |
-| **[dsh-param-repair](https://github.com/PerryLink/dsh-param-repair)** |  |
-| **[dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)** |  |
-| **[dsh-permit-report-check](https://github.com/PerryLink/dsh-permit-report-check)** |  |
-| **[dsh-phocinae](https://github.com/PerryLink/dsh-phocinae)** |  |
-| **[dsh-phone-inbox](https://github.com/PerryLink/dsh-phone-inbox)** |  |
-| **[dsh-pipeline-check](https://github.com/PerryLink/dsh-pipeline-check)** |  |
-| **[dsh-pleading-draft](https://github.com/PerryLink/dsh-pleading-draft)** |  |
-| **[dsh-policy-brief-draft](https://github.com/PerryLink/dsh-policy-brief-draft)** |  |
-| **[dsh-power-loss-split](https://github.com/PerryLink/dsh-power-loss-split)** |  |
-| **[dsh-power-ticket-check](https://github.com/PerryLink/dsh-power-ticket-check)** |  |
-| **[dsh-ppap-check](https://github.com/PerryLink/dsh-ppap-check)** |  |
-| **[dsh-primer](https://github.com/PerryLink/dsh-primer)** |  |
-| **[dsh-protest-deadline](https://github.com/PerryLink/dsh-protest-deadline)** |  |
-| **[dsh-railway-window](https://github.com/PerryLink/dsh-railway-window)** |  |
-| **[dsh-reach](https://github.com/PerryLink/dsh-reach)** | 🧊 FROZEN — see the repo README |
-| **[dsh-repair-order-qc](https://github.com/PerryLink/dsh-repair-order-qc)** |  |
-| **[dsh-research-report](https://github.com/PerryLink/dsh-research-report)** |  |
-| **[dsh-review-reply-check](https://github.com/PerryLink/dsh-review-reply-check)** |  |
-| **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
-| **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
-| **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** |  |
-| **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
-| **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 RETIRED — see the repo README |
-| **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
-| **[dsh-site-log-check](https://github.com/PerryLink/dsh-site-log-check)** |  |
-| **[dsh-soe-decision-check](https://github.com/PerryLink/dsh-soe-decision-check)** |  |
-| **[dsh-soilwater-check](https://github.com/PerryLink/dsh-soilwater-check)** |  |
-| **[dsh-sop-sync-check](https://github.com/PerryLink/dsh-sop-sync-check)** |  |
-| **[dsh-spc-gbt-adapter](https://github.com/PerryLink/dsh-spc-gbt-adapter)** |  |
-| **[dsh-talk](https://github.com/PerryLink/dsh-talk)** |  |
-| **[dsh-team-rooms](https://github.com/PerryLink/dsh-team-rooms)** | 🚫 RETIRED — see the repo README |
-| **[dsh-tender-extract](https://github.com/PerryLink/dsh-tender-extract)** |  |
-| **[dsh-tender-matrix](https://github.com/PerryLink/dsh-tender-matrix)** |  |
-| **[dsh-test-drive](https://github.com/PerryLink/dsh-test-drive)** |  |
-| **[dsh-warranty-calc](https://github.com/PerryLink/dsh-warranty-calc)** |  |
+Licensed under the [Apache-2.0](LICENSE) license.
 
-</details>
+<!-- automd:footer -->
+<!-- /automd:footer -->

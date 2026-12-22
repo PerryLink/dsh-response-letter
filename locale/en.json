@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Response Letter",
-    "description": "Every reviewer comment answered — and provably so, by number."
+    "title": "Response Letter Checker",
+    "description": "Reviewer-response verification plugin for DeepSeek Harness: parses reviewer comments with global numbering, checks point-by-point response coverage (missing, short, extra, duplicates), and exports a Markdown letter.",
+    "detail": "Provides letter_parse, letter_check, and letter_export to parse English and Chinese reviewer headings and numbered items, record REP evidence, and generate a Markdown response letter with a structured coverage table."
   }
 }

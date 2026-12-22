@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-response-letter-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-response-letter generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-response-letter-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-response-letter generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-response-letter-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-response-letter terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-response-letter-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
-    "alt": "dsh-response-letter real tool-result card: the letter_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table)",
-    "caption": "Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>letter_check</code> tool result — the input is the repo's inline review/response fixtures from `test/runtime-tools.spec.ts` and the output is the tool's genuine response-coverage check (letter_check: 2/2 answered = 100%, missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table). The session is a fixture built from the real tool output and loaded by the host, not a mockup.",
+    "alt": "dsh-response-letter real tool-result card: the letter_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine response-coverage check",
+    "caption": "Real screenshot (2026-12-13, DSH dsh-v0.3.0-rc.1): the Web UI rendering of the letter_check tool result — 2/2 answered (100%), missing 0, too short 0, extra 0; the same turn's letter_parse parses 2 numbered comments from Reviewer 1 and letter_export renders the point-by-point Markdown letter with a coverage table.",
     "real": true,
     "dsh_version": "dsh-v0.3.0-rc.1",
     "captured_at": "2026-12-13T14:23:47.681Z",
