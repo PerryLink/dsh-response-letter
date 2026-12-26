@@ -38,7 +38,7 @@ plugins:
     persist: true
 ```
 
-Paste a decision letter (or point to a workspace file) and run `letter_parse`, check draft replies with `letter_check`, and generate the final letter with `letter_export`.
+Try a first prompt in chat: `Use letter_parse on ./decision-letter.txt to number every reviewer comment, then audit my draft replies with letter_check` (and export the final table with `letter_export`).
 
 ## Core Capabilities
 

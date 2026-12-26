@@ -38,7 +38,7 @@ plugins:
     persist: true
 ```
 
-传入审稿意见文本（或工作区文件）后依次调用 `letter_parse` 解析编号、`letter_check` 核查草稿覆盖率、`letter_export` 导出最终回复信。
+安装后在对话中直接试一句：`用 letter_parse 解析 ./decision-letter.txt 里的全部审稿意见并统一编号，再用 letter_check 核查我的回复草稿覆盖率`（定稿后用 `letter_export` 导出回复信）。
 
 ## 核心能力
 
