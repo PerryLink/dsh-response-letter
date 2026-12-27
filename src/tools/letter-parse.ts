@@ -32,6 +32,7 @@ export function makeLetterParseTool(runtime: LetterRuntime) {
       '',
       'Recognizes `Reviewer 1` / `Referee #2` / `审稿人 2` headers and numbered markers (`1.`, `2)`, `Comment 3:`, `Q4:`); falls back to paragraphs with an explicit warning. Every comment gets a global number (the number a response must cite), a reviewer label and a character locator.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       text: { type: 'string', description: 'Review text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative .md/.txt review file.' },
@@ -47,7 +48,8 @@ export function makeLetterParseTool(runtime: LetterRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'letter_parse aborted' } }
       const request = args as { text?: string; path?: string; persist?: boolean }
       try {
         const result = await runtime.parse({

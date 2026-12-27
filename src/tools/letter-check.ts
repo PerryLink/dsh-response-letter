@@ -34,6 +34,7 @@ export function makeLetterCheckTool(runtime: LetterRuntime) {
       '',
       'Matches response numbers to comment numbers; reports missing comments, responses shorter than 20 characters, duplicate numbers and responses citing a number that no comment has. It counts answers — it does not judge whether an answer is adequate.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       comments: { type: 'json', description: 'Comments from letter_parse (omit when passing reviewText/reviewPath).' },
       reviewText: { type: 'string', description: 'Review text to parse and check in one call.' },
@@ -54,7 +55,8 @@ export function makeLetterCheckTool(runtime: LetterRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'letter_check aborted' } }
       const request = args as {
         comments?: ReviewComment[]
         reviewText?: string

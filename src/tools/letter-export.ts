@@ -32,6 +32,7 @@ export function makeLetterExportTool(runtime: LetterRuntime) {
       '',
       'Pairs comments with numbered responses in a table (#, reviewer, comment, response), marks unanswered points in bold, and appends the coverage table. Accepts parsed responses or extracts them from the letter text.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       comments: { type: 'json', required: true, description: 'Comments from letter_parse.' },
       responses: { type: 'json', description: 'Parsed responses from letter_check.' },
@@ -46,7 +47,8 @@ export function makeLetterExportTool(runtime: LetterRuntime) {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'letter_export cancelled' } }
       const request = args as { comments?: ReviewComment[]; responses?: ParsedResponse[]; letterText?: string; title?: string }
       try {
         if (request.comments === undefined || request.comments.length === 0) throw new LetterError('INVALID_INPUT', 'pass the comments from letter_parse')
