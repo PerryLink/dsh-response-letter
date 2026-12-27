@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E22.19.0%20%7C%7C%20%3E%3D24.9.0-brightgreen.svg)]() [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
-[English](README.md) | [简体中文](README-zh.md) | हिन्दी
+[English](README-en.md) | [简体中文](README-zh.md) | हिन्दी
 
 **समीक्षक टिप्पणियों को पार्स करें, बिंदु-दर-बिंदु कवरेज का ऑडिट करें, और एक संरचित उत्तर पत्र निर्यात करें।**
 
