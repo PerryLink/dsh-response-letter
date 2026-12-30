@@ -42,7 +42,8 @@ export { makeLetterExportTool } from './tools/letter-export.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
-  if ((ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal?.aborted) return
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('response-letter')
   if (!resolved.enabled) {
@@ -56,6 +57,8 @@ export function apply(ctx: Context, config: ConfigShape): void {
   }
   if (typeof ctx.inject === 'function') {
     ctx.inject(['researchEvidence'], (scope) => {
+      const scopeFiber = (scope as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (fiber?.isDisposed || fiber?.signal?.aborted || scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
       const bound = scope.get('researchEvidence') as EvidencePort | undefined
       if (bound === undefined) return
       runtime.setService(bound)
